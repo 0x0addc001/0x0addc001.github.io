@@ -145,4 +145,4 @@ The chat needs the Worker; without it the page stays in context-only mode.
 ---
 
 *The page is the world model. The Worker is the control plane. The model routes; the projects own
-the truth; the human is the last subagent.*
+the truth; the human is the fallback subagent.*
