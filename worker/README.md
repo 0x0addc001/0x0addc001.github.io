@@ -5,7 +5,7 @@ and Resend credentials off the public GitHub Pages site, assembles the page cont
 the two endpoints the front end talks to (`/chat`, `/handoff`).
 
 The product story — how the Orchestrator routes a visitor to the right project — lives in
-[`../ORCHESTRATOR.md`](../ORCHESTRATOR.md).
+[`../README.md`](../README.md).
 
 ## Setup
 
