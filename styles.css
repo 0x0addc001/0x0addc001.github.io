@@ -8305,3 +8305,32 @@ html.explode-open {
   background: var(--orange);
   outline: none;
 }
+
+/* AINews nav entry: icon + restrained accent */
+.primary-nav a.nav-ainews {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--orange);
+  font-weight: 700;
+}
+.ainews-nav-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+.primary-nav a.nav-ainews::after {
+  background: var(--orange);
+}
+.mobile-nav a.nav-ainews {
+  color: var(--orange);
+}
+.mobile-ainews-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.mobile-nav .mobile-ainews-label .ainews-nav-icon {
+  width: 20px;
+  height: 20px;
+}
