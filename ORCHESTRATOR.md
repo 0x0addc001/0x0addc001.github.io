@@ -49,7 +49,7 @@ Design rules behind it:
 | 2. Route | Pick the module(s) the question belongs to | Worker system prompt |
 | 3. Ground | Answer using that module's facts only | DeepSeek call |
 | 4. Point | Link the project page/repo for depth | Markdown renderer |
-| 5. Escalate | Send transcript to the human | `POST /handoff` |
+| 5. Escalate | Hand off to the human — the last subagent | `POST /handoff` |
 | 6. Trace (next) | Log routing decisions, build an eval set | roadmap |
 
 ## Why an orchestrator instead of one big prompt
@@ -101,4 +101,4 @@ Then set `apiBaseUrl` in `chat-config.js` and `ALLOWED_ORIGIN` in `wrangler.toml
 ---
 
 *The page is the world model. The Worker is the control plane. The model routes; the projects own
-the truth; the human gets the last word.*
+the truth; the human is the last subagent.*
