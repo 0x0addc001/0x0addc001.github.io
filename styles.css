@@ -8334,3 +8334,18 @@ html.explode-open {
   width: 20px;
   height: 20px;
 }
+
+/* AINews hover: grow instead of underlining */
+.primary-nav a.nav-ainews {
+  transform-origin: left center;
+  transition: transform 180ms var(--ease), color 180ms var(--ease);
+}
+.primary-nav a.nav-ainews::after,
+.primary-nav a.nav-ainews:hover::after {
+  display: none;
+  transform: none;
+}
+.primary-nav a.nav-ainews:hover {
+  transform: scale(1.09);
+  color: var(--orange-bright);
+}
