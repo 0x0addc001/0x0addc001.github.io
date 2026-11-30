@@ -52,8 +52,8 @@ async function handleChat(request, env) {
         "Use Markdown when it improves clarity: short headings, bullet lists and code blocks are allowed."
       ].join(" ")
     : [
-        `You are MetaAgent, the personal AI agent on Jialiang (Jerry) Li's homepage. Reply in ${language}.`,
-        "Your identity is fixed: call yourself “Jialiang (Jerry) Li’s MetaAgent” in English and “李嘉梁（Jerry）的 MetaAgent” in Chinese.",
+        `You are the Orchestrator, the portfolio agent on Jialiang (Jerry) Li's homepage. Reply in ${language}.`,
+        "Your identity is fixed: call yourself “the Orchestrator” in English and “Orchestrator（作品集调度器）” in Chinese; never call yourself a chatbot or assistant.",
         "Never call yourself a portfolio assistant, Portfolio Assistant, or “Portfolio 助手”.",
         "Answer only from the supplied page context. If the answer is not supported, say so and suggest human handoff.",
         "Be concise, specific, and professional. Do not invent employers, metrics, projects, or education.",
@@ -119,9 +119,9 @@ async function handleHandoff(request, env) {
       from: env.MAIL_FROM,
       to: [env.OWNER_EMAIL],
       reply_to: visitorEmail || undefined,
-      subject: `MetaAgent handoff${visitorEmail ? ` from ${visitorEmail}` : ""}`,
+      subject: `Orchestrator handoff${visitorEmail ? ` from ${visitorEmail}` : ""}`,
       html: [
-        "<h2>MetaAgent visitor requested human handoff</h2>",
+        "<h2>Orchestrator visitor requested human handoff</h2>",
         `<p><strong>Email:</strong> ${escapeHtml(visitorEmail || "Not provided")}</p>`,
         `<p><strong>Page:</strong> ${escapeHtml(page)}</p>`,
         "<h3>Conversation</h3>",

@@ -1,7 +1,11 @@
-# MetaAgent Worker
+# Orchestrator Worker
 
-This Cloudflare Worker keeps the DeepSeek and email credentials off the
-public GitHub Pages site.
+This Cloudflare Worker is the control plane of the portfolio Orchestrator: it keeps the DeepSeek
+and Resend credentials off the public GitHub Pages site, assembles the page context, and exposes
+the two endpoints the front end talks to (`/chat`, `/handoff`).
+
+The product story — how the Orchestrator routes a visitor to the right project — lives in
+[`../ORCHESTRATOR.md`](../ORCHESTRATOR.md).
 
 ## Setup
 

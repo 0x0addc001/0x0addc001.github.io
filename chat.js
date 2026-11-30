@@ -20,15 +20,15 @@
   const copy = {
     en: {
       thinking: "Thinking through the page context…",
-      waiting: "Waiting for the agent…",
-      notConfigured: "The live agent is not connected yet.",
-      failed: "The live agent is temporarily unavailable. Please try again later."
+      waiting: "Orchestrator is routing…",
+      notConfigured: "The Orchestrator is not connected yet.",
+      failed: "The Orchestrator is temporarily unavailable. Please try again later."
     },
     zh: {
       thinking: "正在理解网页上下文…",
-      waiting: "正在等待 Agent 回复…",
-      notConfigured: "在线 Agent 尚未接入。",
-      failed: "在线 Agent 暂时不可用，请稍后重试。"
+      waiting: "Orchestrator 正在路由…",
+      notConfigured: "在线 Orchestrator 尚未接入。",
+      failed: "在线 Orchestrator 暂时不可用，请稍后重试。"
     }
   };
 
