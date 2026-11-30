@@ -49,7 +49,7 @@ Design rules:
 | 2. Route | Pick the module(s) the question belongs to | Worker system prompt |
 | 3. Ground | Answer from that module's facts only | DeepSeek call |
 | 4. Point | Link the project page/repo for depth | Markdown renderer |
-| 5. Escalate | Hand off to the human — the last subagent | `POST /handoff` |
+| 5. Escalate | Hand off to the fallback human (Jerry) | `POST /handoff` |
 | 6. Trace (next) | Log routing decisions, build an eval set | roadmap |
 
 ### Why an orchestrator instead of one big prompt
@@ -145,4 +145,4 @@ The chat needs the Worker; without it the page stays in context-only mode.
 ---
 
 *The page is the world model. The Worker is the control plane. The model routes; the projects own
-the truth; the human is the fallback subagent.*
+the truth; the human is the fallback.*
