@@ -33,6 +33,34 @@ function escapeHtml(value) {
     .replaceAll("'", "&#039;");
 }
 
+function streamTransform() {
+  const decoder = new TextDecoder();
+  const encoder = new TextEncoder();
+  let buffer = "";
+  return new TransformStream({
+    transform(chunk, controller) {
+      buffer += decoder.decode(chunk, { stream: true });
+      const parts = buffer.split("\n\n");
+      buffer = parts.pop() || "";
+      for (const part of parts) {
+        for (const line of part.split("\n")) {
+          if (!line.startsWith("data:")) continue;
+          const value = line.slice(5).trim();
+          if (!value || value === "[DONE]") continue;
+          try {
+            const parsed = JSON.parse(value);
+            const delta = parsed.choices?.[0]?.delta?.content || "";
+            if (delta) controller.enqueue(encoder.encode(`data: ${JSON.stringify({ delta })}\n\n`));
+          } catch {}
+        }
+      }
+    },
+    flush(controller) {
+      controller.enqueue(encoder.encode('data: {"done":true}\n\n'));
+    }
+  });
+}
+
 async function handleChat(request, env) {
   if (!env.DEEPSEEK_API_KEY) {
     return jsonResponse(request, env, { error: "DeepSeek API is not configured." }, 503);
@@ -43,6 +71,7 @@ async function handleChat(request, env) {
   const context = String(payload.context || "").slice(0, 18000);
   const language = payload.language === "zh" ? "Chinese" : "English";
   const isAINews = payload.mode === "ainews";
+  const stream = payload.stream === true;
   const systemPrompt = isAINews
     ? [
         `You are AINews, the research-paper explainer on Jialiang (Jerry) Li's AINews site. Reply in ${language}.`,
@@ -71,6 +100,7 @@ async function handleChat(request, env) {
       model: env.DEEPSEEK_MODEL || "deepseek-flash",
       temperature: 0.25,
       max_tokens: 1800,
+      stream,
       messages: [
         { role: "system", content: `${systemPrompt}\n\n${isAINews ? "PAPER CONTEXT" : "PAGE CONTEXT"}:\n${context}` },
         ...messages.map((message) => ({
@@ -83,6 +113,14 @@ async function handleChat(request, env) {
 
   if (!response.ok) {
     return jsonResponse(request, env, { error: "DeepSeek request failed." }, 502);
+  }
+
+  if (stream && response.body) {
+    const headers = corsHeaders(request, env);
+    headers["Content-Type"] = "text/event-stream; charset=utf-8";
+    headers["Cache-Control"] = "no-cache, no-transform";
+    headers["X-Accel-Buffering"] = "no";
+    return new Response(response.body.pipeThrough(streamTransform()), { status: 200, headers });
   }
 
   const data = await response.json();
